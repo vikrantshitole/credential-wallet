@@ -1,0 +1,50 @@
+.secure-mask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.secure-mask__value {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  letter-spacing: 0.04em;
+  font-size: 0.9rem;
+}
+
+.secure-mask__toggle {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  background: #edf2f7;
+  color: #4a5568;
+  transition: background 0.12s ease;
+}
+
+.secure-mask__toggle:hover {
+  background: #e2e8f0;
+}
+
+.secure-mask__toggle:focus-visible {
+  outline: 2px solid #3182ce;
+  outline-offset: 2px;
+}
+
+.secure-mask__toggle[aria-pressed='true'] {
+  background: #3182ce;
+  border-color: #3182ce;
+  color: #fff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

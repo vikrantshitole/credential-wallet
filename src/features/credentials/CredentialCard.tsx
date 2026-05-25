@@ -1,4 +1,5 @@
 import { Credential } from './types';
+import SecureDataMask from '../../components/SecureDataMask';
 import './CredentialCard.css';
 
 interface Props {
@@ -20,8 +21,15 @@ function formatDate(iso: string): string {
 }
 
 export default function CredentialCard({ credential }: Props) {
-  const { type, issuer, issuedAt, status, holderName, maskedSensitiveId } =
-    credential;
+  const {
+    type,
+    issuer,
+    issuedAt,
+    status,
+    holderName,
+    maskedSensitiveId,
+    sensitiveId,
+  } = credential;
 
   return (
     <article className="credential-card" aria-label={`${type} credential`}>
@@ -47,9 +55,15 @@ export default function CredentialCard({ credential }: Props) {
             <time dateTime={issuedAt}>{formatDate(issuedAt)}</time>
           </dd>
         </div>
-        <div className="card-field">
+        <div className="card-field card-field--full">
           <dt>ID</dt>
-          <dd className="card-sensitive">{maskedSensitiveId}</dd>
+          <dd>
+            <SecureDataMask
+              value={sensitiveId}
+              maskedValue={maskedSensitiveId}
+              label={`${type} ID`}
+            />
+          </dd>
         </div>
       </dl>
     </article>

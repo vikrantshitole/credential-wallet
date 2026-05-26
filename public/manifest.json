@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "CredWallet",
+  "name": "Verifiable Credential Wallet",
   "icons": [
     {
       "src": "favicon.ico",

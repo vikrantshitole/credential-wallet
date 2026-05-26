@@ -12,7 +12,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="app-footer">
-        <p>&copy; 2026 UIDAI Innovation Vertical</p>
+        <p>Powered by <a href="https://uidai.gov.in">UIDAI</a></p>
       </footer>
     </div>
   );

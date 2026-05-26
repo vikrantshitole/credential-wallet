@@ -18,7 +18,7 @@ interface CredentialState {
   refetch: () => void;
 }
 
-const CredentialContext = createContext<CredentialState | undefined>(undefined);
+const CredentialContext = createContext<CredentialState | null>(null);
 
 export function CredentialProvider({ children }: { children: ReactNode }) {
   const [credentials, setCredentials] = useState<Credential[]>([]);
@@ -46,9 +46,7 @@ export function CredentialProvider({ children }: { children: ReactNode }) {
   }, [loadCredentials]);
 
   return (
-    <CredentialContext.Provider
-      value={{ credentials, status, error, refetch: loadCredentials }}
-    >
+    <CredentialContext.Provider value={{ credentials, status, error, refetch: loadCredentials }}>
       {children}
     </CredentialContext.Provider>
   );

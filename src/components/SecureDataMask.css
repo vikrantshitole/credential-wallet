@@ -5,13 +5,13 @@
   flex-wrap: wrap;
 }
 
-.secure-mask__value {
-  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-  letter-spacing: 0.04em;
+.mask-display {
+  font-family: 'Consolas', 'Courier New', monospace;
+  letter-spacing: 0.03em;
   font-size: 0.9rem;
 }
 
-.secure-mask__toggle {
+.mask-toggle {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 0.2rem 0.5rem;
@@ -19,21 +19,21 @@
   border-radius: 4px;
   background: #edf2f7;
   color: #4a5568;
-  transition: background 0.12s ease;
+  cursor: pointer;
 }
 
-.secure-mask__toggle:hover {
+.mask-toggle:hover {
   background: #e2e8f0;
 }
 
-.secure-mask__toggle:focus-visible {
+.mask-toggle:focus-visible {
   outline: 2px solid #3182ce;
   outline-offset: 2px;
 }
 
-.secure-mask__toggle[aria-pressed='true'] {
-  background: #3182ce;
-  border-color: #3182ce;
+.mask-toggle[aria-pressed='true'] {
+  background: #2b6cb0;
+  border-color: #2b6cb0;
   color: #fff;
 }
 

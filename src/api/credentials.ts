@@ -46,19 +46,12 @@ const MOCK_CREDENTIALS: Credential[] = [
 const SIMULATED_DELAY_MS = 800;
 
 export async function fetchCredentials(): Promise<Credential[]> {
-  const response = await fetch('/api/credentials');
-
-  if (response.ok) {
-    return response.json();
-  }
-
-  throw new Error(`Failed to fetch credentials: ${response.status}`);
+  const res = await fetch('/api/credentials');
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return res.json();
 }
 
-/**
- * Local fallback used when the network request isn't available
- * (e.g. during development without a backend).
- */
+// Used during development — simulates network latency
 export async function fetchCredentialsMock(): Promise<Credential[]> {
   return new Promise((resolve) => {
     setTimeout(() => resolve(MOCK_CREDENTIALS), SIMULATED_DELAY_MS);

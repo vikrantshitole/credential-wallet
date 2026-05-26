@@ -45,12 +45,12 @@ export default function SecureDataMask({
 
   return (
     <div className="secure-mask">
-      <span className="secure-mask__value" data-testid="masked-value">
+      <span className="mask-display" data-testid="masked-value">
         {revealed ? value : maskedValue}
       </span>
 
       <button
-        className="secure-mask__toggle"
+        className="mask-toggle"
         onClick={toggle}
         aria-pressed={revealed}
         aria-label={revealed ? `Hide ${label}` : `Reveal ${label}`}
